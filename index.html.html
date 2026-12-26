@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A secret mission from Santa 🎄</title><meta property="og:title" content="You have a secret Christmas mission 🎄">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#1d5c43,#08261c 70%);color:#fff8e7;font:17px/1.5 Georgia,serif;text-align:center;overflow-x:hidden}
+#lights{display:flex;justify-content:space-around;border-top:2px solid #04120d;padding-top:env(safe-area-inset-top)}#lights i{width:11px;height:17px;border-radius:50%;animation:tw 1.4s infinite alternate}
+@keyframes tw{to{opacity:.3}}
+main{max-width:460px;margin:auto;padding:16px 18px 80px}h1,h2,.big{font-family:'Mountains of Christmas',cursive;color:#f3c85b;line-height:1.15;margin:12px 0}.big{font-size:54px}
+.card{background:#fff3d6;color:#3a1c12;border:3px solid #d9a83c;border-radius:6px;padding:14px 16px;margin:16px 0;box-shadow:0 8px 0 #7d1620}
+button,input{font:inherit;font-size:18px;border-radius:30px;padding:11px 20px;margin:6px}
+button{background:#b51e2c;color:#fff;border:2px solid #f3c85b;cursor:pointer;touch-action:manipulation}
+input{width:90%;text-align:center;border:2px solid #d9a83c;text-transform:uppercase;border-radius:8px}
+.hint{background:none;font-size:15px}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.bulb{width:17%;max-width:52px;aspect-ratio:1;padding:0;margin:3px;border-radius:50%;border:2px solid #555}
+.R{background:#d8232a;box-shadow:0 0 10px #f55}.G{background:#159a4c;box-shadow:0 0 10px #5f9}.Y{background:#f3c230;box-shadow:0 0 10px #fd5}.N{background:#ddd}
+.gift{font-size:120px;background:none;border:0;animation:sh 1s infinite}
+.dig{width:21%;padding:8px 0;margin:2px;border-radius:8px;font-size:30px}
+.f{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pic{width:42%;border-radius:12px;font-family:Verdana,sans-serif}.pic span{display:block;font-size:38px}.pic[aria-pressed=true]{background:#146b41;outline:4px solid #f3c230}
+#mute{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:14px;padding:6px 12px}
+</style></head><body><div id="lights"></div><main id="m"></main><button id="mute">🔊 Sound on</button>
+<script>
+const $=q=>document.querySelector(q),H=[2089583957,2314955432,2089500535,1832128039,2088364920],ENC="aCJlJhA1NjJwdS07LGN6BRAcBAcbFgNzdWo+em8UY3kLKAkmbwQtJiE2JhFSRxhEJjc2IBIgZSg+dy48ayQ3NSQ+MXUgKik/aSQqMjYSJjIgIl1oYC90akJ5NhVFFFtYNSE2eF43JDMpdXFuO3+0ydbDdGkwewI3OjEnKjIIOyg8fUB7LXllNSZlNw9QVUhRdCAqKhF0Ki9tET0zJSooPytuByEgICMmZWUNLDIMNytyDxU4I3tqJHZ5IkLDq5+lttLItePw2KPN2r/N7NBkaidwADAzKHxuZidwZCoTJ2tyKhl4bxckOCUgIFxSWlwUFT4pJBI1eW49aXMidaPL56r223VuJ3gfIDY9LTwSaHt9JUJ0OCg3P2gxPRtWQFBRJn5lJg41JiptIyc3ayIoIyA9eHUwICcmaTEmIXMfPigxLFw1ISNlMTsmMwxWFQQbJGx5NUKk2s/Md3MwdQ4nNSQ9PTo8f3p9K3tuJXM/OjU7NAg5LjRlMyEjJlxVRldZdD8gZQg7ZTgiImNyPCgwPmUvdDI7IzJyKiQ8IHMfPTE3NRU6KGckOCRlNBNGRhhbMnIwNkB7NX9xeCs7PX9OajVwHXU6KjY3aTwhMbH8yzU3Zx4xOzMgJmgkJlxWR1tVJDsrIlwgLSAjdzY9PmElJCBuNSFyIy81PDcnKjRcPTImZwU7OjVlFyA3Ow9HWVlHdCI3IA8xKzVjdwY0ay8rImluIzByKCcraSknMjZcJi83NRl0ISgyenRqIkIPRAZ5MSA3PFwXLTMkJDs/KjJqdgxuODokIGYrJjBvZLHh9qjqyEB7P3l5JHYRNwRHFFVRdCYtIFwwJDhtLiAnazYlODFuIDpyIil8dWo+eg==";
+let got=[],n=0,ac,mute=false,hn=0;
+"RGYRGYRGYRGY".split("").forEach((c,i)=>{const b=document.createElement("i");b.className=c;b.style.animationDelay=i*.2+"s";$("#lights").append(b)});
+function tone(a){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();a.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.36)})}catch(e){}}
+function fall(ch,c){for(let i=0;i<c;i++){const s=document.createElement("span");s.className="f";s.textContent=ch[i%ch.length];s.style.left=Math.random()*95+"vw";s.style.animationDuration=3+Math.random()*4+"s";s.style.color=["#f55","#5f9","#fd5","#fff"][i%4];s.style.fontSize=12+Math.random()*16+"px";document.body.append(s);setTimeout(()=>s.remove(),7000)}}
+setInterval(()=>fall("❄",1),500);
+$("#mute").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇 Sound off":"🔊 Sound on"};
+const hash=s=>{let x=5381;for(const c of s)x=(Math.imul(x,33)+c.charCodeAt(0))>>>0;return x};
+const show=h=>{$("#m").innerHTML=h;scrollTo(0,0)};
+const P=[
+["The locked toy box",`<p>Santa’s note:</p><p><i>“I wear lights but I’m not a city. I have needles but never sew. I drink water but have no mouth. Once a year, I move into your living room.”</i></p>`,["It’s green and it smells like a forest.","Presents go underneath it."]],
+["The elf’s picture list",`<p>Tap the <b>3</b> things a great mission needs.</p><div>`+[["🥦","Broccoli",""],["🤝","Teamwork","TEAMWORK"],["😴","Nap",""],["🗺️","Adventure","ADVENTURE"],["🧦","Socks",""],["👫","Friends","FRIENDS"]].map(x=>`<button class="pic" data-w="${x[2]||"X"}" aria-pressed="false"><span>${x[0]}</span>${x[1]}</button>`).join("")+`</div>`,["Think about what helps you win a challenge.","Skip the food, the sleeping and the laundry."]],
+["The broken light string",`<p>Finish the pattern. Tap each blank bulb to change its color.</p><div id="s"></div>`,["The colors take turns.","After green comes red. Start your first blank with red."]],
+["The North Pole cipher",`<p>The elves write in numbers. Decode the secret to surviving this mission:</p><h2 style="color:#7d1620">20 · 15 · 7 · 5 · 20 · 8 · 5 · 18</h2>`,["A = 1, B = 2, C = 3…","It starts with TO, and it’s how you’ll finish this mission: not alone."]],
+["Santa’s final lock",`<p>Four digits guard your present:</p><p>1. Pictures you picked for the mission<br>2. Bulbs you colored in<br>3. Letters in the cipher’s secret word<br>4. Stockings hung below</p><p style="font-size:34px">🧦🧦🧦🧦</p><div>`+'<button class="dig">0</button>'.repeat(4)+`</div>`,["Tap each dial to turn it. Think back to what you solved.","You picked three pictures. Count the bulbs you filled in. Count the cipher numbers."]]];
+const whisper=["📜 Mission note: this is not a job for one person.","📜 Mission note: your crew may include some familiar faces.","📜 Mission note: an adventure is waiting off the screen.","📜 Mission note: you’ll need each other when the clock is ticking."];
+function puzzle(){const p=P[n];hn=0;show(`<p>Lock ${n+1} of 5 ${"🔓".repeat(n)}${"🔒".repeat(5-n)}</p><h2>${p[0]}</h2><div class="card">${p[1]}${n==0||n==3?'<input class="a" placeholder="your answer">':''}</div><button id="go">Try the lock</button><br><button class="hint" id="h">💡 Need a hint?</button><p id="o" aria-live="polite"></p>`);
+$("#h").onclick=()=>{$("#o").textContent=p[2][Math.min(hn++,1)]};$("#go").onclick=check;
+if(n==2){"RGRGRG????".split("").forEach(c=>{const b=document.createElement("button");b.className="bulb "+(c=="?"?"N":c);b.setAttribute("aria-label",c=="?"?"blank bulb":c=="R"?"red bulb":"green bulb");if(c=="?"){b.dataset.v="N";b.onclick=()=>{const v="NRGY"[("NRGY".indexOf(b.dataset.v)+1)%4];b.dataset.v=v;b.className="bulb "+v;b.setAttribute("aria-label",{N:"blank",R:"red",G:"green",Y:"gold"}[v]+" bulb");tone([600])}}else b.disabled=true;$("#s").append(b)})}
+document.querySelectorAll(".pic").forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true");tone([600])});
+document.querySelectorAll(".dig").forEach(b=>b.onclick=()=>{b.textContent=(+b.textContent+1)%10;tone([500])})}
+function check(){const all=q=>[...document.querySelectorAll(q)];let v=all(".a").map(i=>i.value.toUpperCase().replace(/[^A-Z]/g,"")).join("");
+if(n==0)v=v.replace(/^(A|AN|THE)?(CHRISTMAS|XMAS)?/,"");if(n==1)v=all('.pic[aria-pressed=true]').map(b=>b.dataset.w).join("");if(n==2)v=all("[data-v]").map(b=>b.dataset.v).join("");if(n==4)v=all(".dig").map(b=>b.textContent).join("");
+if(hash(v)!==H[n]){const c=$(".card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");$("#o").textContent="The lock won’t budge. Try again!";tone([200,150]);return}
+got[n]=v;tone([523,659,784,1047]);fall("✨⭐",30);n++;
+if(n<5){show(`<p class="big">Click! Unlocked!</p><div class="card">${whisper[n-1]}</div><button id="nx">Open the next lock</button>`);$("#nx").onclick=puzzle}else gift()}
+function gift(){show(`<h2>All five locks are open!</h2><p>Santa left something for you. Tap it.</p><button class="gift" aria-label="Open present">🎁</button>`);$(".gift").onclick=()=>{const k=new TextEncoder().encode(got.join("|")),d=Uint8Array.from(atob(ENC),(c,i)=>c.charCodeAt(0)^k[i%k.length]);show(new TextDecoder().decode(d)+'<button onclick="location.reload()">Play again</button>');tone([523,523,784,659,784,1047,1319]);fall("■●★▲",140);setTimeout(()=>fall("■●★🎄",100),1500)}}
+show(`<p style="font-size:64px;margin:8px">🎅</p><h1 class="big">Operation: Christmas Surprise</h1><div class="card"><p><b>TOP SECRET ✉️</b></p><p>Santa has left you a mysterious mission. Your present is sealed behind five locks. Solve every clue to claim it.</p><p>Elves are standing by. Failure is not very festive.</p></div><button id="st">Accept the mission</button>`);
+$("#st").onclick=()=>{tone([659,659,659]);puzzle()};
+</script></body></html>
